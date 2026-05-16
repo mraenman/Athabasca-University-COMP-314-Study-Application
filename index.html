@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operating Systems Lab</title>
+    <link rel="stylesheet" href="styles.css?v=mixed-review" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="course">Computer Science 314 Study Game</p>
+          <h1>Operating Systems Lab</h1>
+        </div>
+        <div class="mastery" aria-label="Module mastery">
+          <span id="mastery-label">Overall Progress</span>
+          <strong id="mastery-score">0%</strong>
+        </div>
+      </header>
+
+      <section class="module-tabs" aria-label="Study modules">
+        <button class="module-tab active" type="button" data-section="home">Home</button>
+        <button class="module-tab" type="button" data-section="processor">Processor Machine</button>
+        <button class="module-tab" type="button" data-section="scheduler">Process Scheduler</button>
+        <button class="module-tab" type="button" data-section="memory">Memory Lab</button>
+        <button class="module-tab" type="button" data-section="deadlock">Deadlock Lab</button>
+        <button class="module-tab" type="button" data-section="io">Input and Output Lab</button>
+        <button class="module-tab" type="button" data-section="protection">Protection</button>
+        <button class="module-tab" type="button" data-section="concurrency">Concurrency</button>
+        <button class="module-tab" type="button" data-section="storageScheduling">Storage Scheduling</button>
+        <button class="module-tab" type="button" data-section="osServices">Operating System Services</button>
+        <button class="module-tab" type="button" data-section="distributedSystems">Distributed Systems</button>
+        <button class="module-tab" type="button" data-section="fileSystem">File System</button>
+        <button class="module-tab" type="button" data-section="startup">System Startup</button>
+      </section>
+
+      <section class="mode-bar" aria-label="Learning mode">
+        <button class="mode-button active" type="button" data-mode="explore">Explore</button>
+        <button class="mode-button" type="button" data-mode="practice">Practice</button>
+        <button class="mode-button" type="button" data-mode="challenge">Challenge</button>
+      </section>
+
+      <section id="home-section" class="workspace lab-section home-section" data-section-panel="home">
+        <section class="home-hero">
+          <p class="eyebrow">Module Map</p>
+          <h2>Choose a system to study</h2>
+          <p>Work through the labs in order, or jump straight to the concept you want to review. Each module keeps its own progress score.</p>
+          <button id="reset-progress-button" class="secondary-button reset-progress-button" type="button">Reset Progress</button>
+        </section>
+
+        <section class="section-progress-panel" aria-label="Section progress manager">
+          <div>
+            <p class="eyebrow">Section Progress</p>
+            <h2>Reset one section</h2>
+            <p>Use this when you want to retake a specific lab without clearing the rest of your study history.</p>
+          </div>
+          <div class="section-progress-controls">
+            <label for="section-progress-select">Section</label>
+            <select id="section-progress-select">
+              <option value="processor">Processor Machine</option>
+              <option value="scheduler">Process Scheduler</option>
+              <option value="memory">Memory Lab</option>
+              <option value="io">Input and Output Lab</option>
+              <option value="deadlock">Deadlock Lab</option>
+              <option value="protection">Protection</option>
+              <option value="concurrency">Concurrency</option>
+              <option value="storageScheduling">Storage Scheduling</option>
+              <option value="osServices">Operating System Services</option>
+              <option value="distributedSystems">Distributed Systems</option>
+              <option value="fileSystem">File System</option>
+              <option value="startup">System Startup</option>
+            </select>
+            <div class="section-progress-meter">
+              <span id="section-progress-label">Processor Machine</span>
+              <strong id="section-progress-score">0%</strong>
+              <div class="mini-progress"><span id="section-progress-fill"></span></div>
+            </div>
+            <button id="reset-section-progress-button" class="secondary-button" type="button">Reset Selected Section</button>
+            <p id="section-progress-feedback" class="feedback" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="module-map" aria-label="Module map">
+          <button class="module-card" type="button" data-section-jump="processor">
+            <span class="module-order">1</span>
+            <strong>Processor Machine</strong>
+            <small>Fetch, decode, execute, registers, memory, and buses.</small>
+            <small><strong>Why it matters:</strong> It shows how software instructions become physical processor work.</small>
+            <span class="mini-progress"><span id="home-progress-processor"></span></span>
+          </button>
+          <button class="module-card" type="button" data-section-jump="scheduler">
+            <span class="module-order">2</span>
+            <strong>Process Scheduler</strong>
+            <small>Ready, running, waiting, interrupts, and termination.</small>
+            <small><strong>Why it matters:</strong> It explains why many programs can feel active on one processor.</small>
+            <span class="mini-progress"><span id="home-progress-scheduler"></span></span>
+          </button>
+          <button class="module-card" type="button" data-section-jump="memory">
+            <span class="module-order">3</span>
+            <strong>Memory Lab</strong>
+            <small>Virtual addresses, page tables, translation cache, and page faults.</small>
+            <small><strong>Why it matters:</strong> It connects program memory, protection, speed, and storage fallback.</small>
+            <span class="mini-progress"><span id="home-progress-memory"></span></span>
+          </button>
+          <button class="module-card" type="button" data-section-jump="io">
+            <span class="module-order">4</span>
+            <strong>Input and Output Lab</strong>
+            <small>Device drivers, controllers, interrupts, buffers, cache, and spool queues.</small>
+            <small><strong>Why it matters:</strong> It shows how programs safely use real devices without controlling hardware directly.</small>
+            <span class="mini-progress"><span id="home-progress-io"></span></span>
+          </button>
+          <button class="module-card" type="button" data-section-jump="deadlock">
+            <span class="module-order">5</span>
+            <strong>Deadlock Lab</strong>
+            <small>Resources, request edges, circular wait, detection, and prevention.</small>
+            <small><strong>Why it matters:</strong> It shows how useful sharing can freeze a system when requests form a cycle.</small>
+            <span class="mini-progress"><span id="home-progress-deadlock"></span></span>
+          </button>
+          <button class="module-card" type="button" data-section-jump="protection">
+            <span class="module-order">6</span>
+            <strong>Protection</strong>
+            <small>Subjects, objects, access matrices, policy, mechanism, and encryption.</small>
+            <small><strong>Why it matters:</strong> It explains how systems decide who may use protected information and resources.</small>
+            <span class="mini-progress"><span id="home-progress-protection"></span></span>
+          </button>
+          <button class="module-card" type="button" data-section-jump="concurrency">
+            <span class="module-order">7</span>
+            <strong>Concurrency</strong>
+            <small>Processes, threads, shared memory, message passing, and starvation.</small>
+            <small><strong>Why it matters:</strong> It shows why simultaneous work needs coordination, fairness, and communication.</small>
+            <span class="mini-progress"><span id="home-progress-concurrency"></span></span>
+          </button>
+          <button class="module-card" type="button" data-section-jump="storageScheduling">
+            <span class="module-order">8</span>
+            <strong>Storage Scheduling</strong>
+            <small>Disk requests, seek time, bandwidth, response time, and scheduling order.</small>
+            <small><strong>Why it matters:</strong> It shows how request order can change waiting time and device performance.</small>
+            <span class="mini-progress"><span id="home-progress-storageScheduling"></span></span>
+          </button>
+          <button class="module-card" type="button" data-section-jump="osServices">
+            <span class="module-order">9</span>
+            <strong>Operating System Services</strong>
+            <small>System calls, program execution, files, device input and output, communication, and errors.</small>
+            <small><strong>Why it matters:</strong> It explains the boundary between user programs and protected kernel work.</small>
+            <span class="mini-progress"><span id="home-progress-osServices"></span></span>
+          </button>
+          <button class="module-card" type="button" data-section-jump="distributedSystems">
+            <span class="module-order">10</span>
+            <strong>Distributed Systems</strong>
+            <small>Networked machines, message passing, shared resources, transparency, and reliability.</small>
+            <small><strong>Why it matters:</strong> It shows how many computers can cooperate while hiding failures and distance.</small>
+            <span class="mini-progress"><span id="home-progress-distributedSystems"></span></span>
+          </button>
+          <button class="module-card" type="button" data-section-jump="fileSystem">
+            <span class="module-order">11</span>
+            <strong>File System</strong>
+            <small>Directories, file control blocks, allocation, free space, and file caching.</small>
+            <small><strong>Why it matters:</strong> It shows how names, metadata, and storage blocks become usable files.</small>
+            <span class="mini-progress"><span id="home-progress-fileSystem"></span></span>
+          </button>
+          <button class="module-card" type="button" data-section-jump="startup">
+            <span class="module-order">12</span>
+            <strong>System Startup</strong>
+            <small>Firmware, boot loader, kernel loading, initialization, and services.</small>
+            <small><strong>Why it matters:</strong> It shows how an inert machine becomes a running operating system.</small>
+            <span class="mini-progress"><span id="home-progress-startup"></span></span>
+          </button>
+        </section>
+
+        <section class="mixed-review-panel" aria-label="Mixed review">
+          <div>
+            <p class="eyebrow">Mixed Review</p>
+            <h2>Cumulative Question Drill</h2>
+            <p>Answer randomized questions from every section. Each question names the module it came from so you can connect the concept back to the right lab.</p>
+          </div>
+          <div class="mixed-review-card">
+            <div>
+              <p class="eyebrow" id="mixed-review-section">All Sections</p>
+              <h3 id="mixed-review-prompt">Ready for a mixed review question?</h3>
+            </div>
+            <div id="mixed-review-choices" class="mixed-review-choices"></div>
+            <div class="question-actions">
+              <button id="mixed-review-hint-button" class="secondary-button" type="button">Hint</button>
+              <button id="mixed-review-next-button" class="primary-button" type="button">Next Mixed Question</button>
+            </div>
+            <div class="challenge-stats">
+              <span>Score <strong id="mixed-review-score">0</strong></span>
+              <span>Streak <strong id="mixed-review-streak">0</strong></span>
+              <span>Accuracy <strong id="mixed-review-accuracy">0%</strong></span>
+            </div>
+            <p id="mixed-review-feedback" class="feedback" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="review-panel">
+          <div>
+            <p class="eyebrow">Review</p>
+            <h2>Guided Review Path</h2>
+            <p>Challenge mistakes appear here as a study path. Work through them one at a time, then mark each concept learned when it feels solid.</p>
+          </div>
+          <div id="missed-list" class="missed-list">
+            <p class="empty-review">No missed Challenge questions yet.</p>
+          </div>
+        </section>
+      </section>
+
+      <section id="processor-section" class="workspace lab-section hidden" data-section-panel="processor">
+        <section class="machine-area" aria-label="Processor machine simulation">
+          <div class="program-strip">
+            <div>
+              <p class="eyebrow">Program</p>
+              <ol id="program-list" class="program-list"></ol>
+            </div>
+            <div class="cycle-controls">
+              <button id="reset-button" class="icon-button" type="button" title="Reset simulation" aria-label="Reset simulation">Reset</button>
+              <button id="step-button" class="primary-button" type="button">Run Next Instruction</button>
+            </div>
+          </div>
+
+          <div class="machine-diagram" id="machine-diagram">
+            <button class="hotspot control-unit" type="button" data-component="controlUnit">
+              <span>Control Unit</span>
+              <small id="phase-label">Fetch</small>
+            </button>
+            <button class="hotspot pc register" type="button" data-component="pc">
+              <span>Program Counter</span>
+              <small>Next instruction address</small>
+              <strong id="pc-value">0x000</strong>
+            </button>
+            <button class="hotspot ir register" type="button" data-component="ir">
+              <span>Instruction Register</span>
+              <small>Current instruction</small>
+              <strong id="ir-value">-</strong>
+            </button>
+            <button class="hotspot mar register" type="button" data-component="mar">
+              <span>Memory Address Register</span>
+              <small>Address being used</small>
+              <strong id="mar-value">-</strong>
+            </button>
+            <button class="hotspot mdr register" type="button" data-component="mdr">
+              <span>Memory Data Register</span>
+              <small>Data being moved</small>
+              <strong id="mdr-value">-</strong>
+            </button>
+            <button class="hotspot alu" type="button" data-component="alu">
+              <span>Arithmetic and Logic Unit</span>
+              <strong id="alu-value">idle</strong>
+            </button>
+            <button class="hotspot registers" type="button" data-component="registers">
+              <span>General Registers</span>
+              <strong id="register-values">R1=- R2=- R3=-</strong>
+            </button>
+            <button class="hotspot memory" type="button" data-component="memory">
+              <span>Main Memory</span>
+              <strong id="memory-value">MEM[100]=10</strong>
+            </button>
+            <button class="hotspot bus address-bus" type="button" data-component="addressBus">Address Bus</button>
+            <button class="hotspot bus data-bus" type="button" data-component="dataBus">Data Bus</button>
+            <button class="hotspot bus control-bus" type="button" data-component="controlBus">Control Bus</button>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div id="explore-panel">
+            <p class="eyebrow">Explore</p>
+            <h2 id="component-title">Click a component</h2>
+            <p id="component-description">Select any part of the machine to learn what it is, what it does, and how it participates in the current instruction cycle.</p>
+            <div class="example-box">
+              <span>Current example</span>
+              <p id="component-example">Try clicking the Program Counter, Instruction Register, Memory Address Register, Memory Data Register, Arithmetic and Logic Unit, Main Memory, or one of the buses.</p>
+            </div>
+          </div>
+
+          <div id="question-panel" class="question-panel hidden">
+            <p class="eyebrow" id="question-mode-label">Practice</p>
+            <h2 id="question-title">Question</h2>
+            <p id="question-prompt"></p>
+            <div class="question-actions">
+              <button id="hint-button" class="secondary-button" type="button">Hint</button>
+              <button id="next-question-button" class="primary-button" type="button">Next Question</button>
+            </div>
+            <div id="challenge-stats" class="challenge-stats hidden">
+              <span>Score <strong id="challenge-score">0</strong></span>
+              <span>Streak <strong id="challenge-streak">0</strong></span>
+              <span>Accuracy <strong id="challenge-accuracy">0%</strong></span>
+            </div>
+            <p id="feedback" class="feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">What Just Happened</p>
+            <h2 id="cycle-title">Ready to begin</h2>
+            <p id="cycle-summary">Press Run Next Instruction to fetch the first instruction from memory, decode what it asks for, and carry out its work.</p>
+            <ul id="cycle-details" class="cycle-details">
+              <li>The Program Counter starts at address 0x000.</li>
+              <li>Main Memory contains both the instructions and the data values.</li>
+            </ul>
+            <button id="replay-processor-route" class="secondary-button route-button" type="button">Replay Route</button>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">Mission</p>
+            <h2>Run a Program</h2>
+            <p>Step through a small program and use the live machine state to answer questions about fetching, decoding, executing, and storing data.</p>
+            <div class="progress-track">
+              <span id="progress-fill"></span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="scheduler-section" class="workspace lab-section hidden" data-section-panel="scheduler">
+        <section class="machine-area" aria-label="Process scheduler simulation">
+          <div class="program-strip">
+            <div>
+              <p class="eyebrow">Scenario</p>
+              <h2 id="scheduler-scenario-title">A program enters the system</h2>
+              <p id="scheduler-scenario-summary">Follow a process as the operating system admits it, schedules it, pauses it, waits for input or output, and eventually terminates it.</p>
+            </div>
+            <div class="cycle-controls">
+              <button id="scheduler-reset-button" class="icon-button" type="button">Reset</button>
+              <button id="scheduler-step-button" class="primary-button" type="button">Advance Process</button>
+            </div>
+          </div>
+
+          <div class="scheduler-diagram" id="scheduler-diagram">
+            <button class="scheduler-hotspot process-new" type="button" data-scheduler-component="newState">
+              <span>New State</span>
+              <small>Process is being created</small>
+            </button>
+            <button class="scheduler-hotspot process-ready" type="button" data-scheduler-component="readyState">
+              <span>Ready Queue</span>
+              <small>Waiting for the processor</small>
+              <strong id="ready-processes">Process A</strong>
+            </button>
+            <button class="scheduler-hotspot process-running" type="button" data-scheduler-component="runningState">
+              <span>Running State</span>
+              <small>Using the processor</small>
+              <strong id="running-process">-</strong>
+            </button>
+            <button class="scheduler-hotspot process-waiting" type="button" data-scheduler-component="waitingState">
+              <span>Waiting State</span>
+              <small>Waiting for input or output</small>
+              <strong id="waiting-process">-</strong>
+            </button>
+            <button class="scheduler-hotspot process-terminated" type="button" data-scheduler-component="terminatedState">
+              <span>Terminated State</span>
+              <small>Finished or stopped</small>
+              <strong id="terminated-process">-</strong>
+            </button>
+            <button class="scheduler-hotspot scheduler-long" type="button" data-scheduler-component="longTermScheduler">
+              <span>Long-Term Scheduler</span>
+              <small>Admits jobs into memory</small>
+            </button>
+            <button class="scheduler-hotspot scheduler-short" type="button" data-scheduler-component="shortTermScheduler">
+              <span>Short-Term Scheduler</span>
+              <small>Chooses the next process</small>
+            </button>
+            <button class="scheduler-hotspot scheduler-interrupt" type="button" data-scheduler-component="interrupt">
+              <span>Interrupt</span>
+              <small>Temporarily stops running</small>
+            </button>
+            <button class="scheduler-hotspot scheduler-io" type="button" data-scheduler-component="ioRequest">
+              <span>Input or Output Request</span>
+              <small>Moves a process to waiting</small>
+            </button>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div id="scheduler-explore-panel">
+            <p class="eyebrow">Explore</p>
+            <h2 id="scheduler-component-title">Click a scheduler part</h2>
+            <p id="scheduler-component-description">Select a process state, scheduler, interrupt, or input and output request to learn what role it plays.</p>
+            <div class="example-box">
+              <span>Current example</span>
+              <p id="scheduler-component-example">Try clicking Ready Queue, Running State, Waiting State, the Short-Term Scheduler, or Interrupt.</p>
+            </div>
+          </div>
+
+          <div id="scheduler-question-panel" class="question-panel hidden">
+            <p class="eyebrow" id="scheduler-question-mode-label">Practice</p>
+            <h2 id="scheduler-question-title">Find the scheduler part</h2>
+            <p id="scheduler-question-prompt"></p>
+            <div class="question-actions">
+              <button id="scheduler-hint-button" class="secondary-button" type="button">Hint</button>
+              <button id="scheduler-next-question-button" class="primary-button" type="button">Next Question</button>
+            </div>
+            <div id="scheduler-challenge-stats" class="challenge-stats hidden">
+              <span>Score <strong id="scheduler-challenge-score">0</strong></span>
+              <span>Streak <strong id="scheduler-challenge-streak">0</strong></span>
+              <span>Accuracy <strong id="scheduler-challenge-accuracy">0%</strong></span>
+            </div>
+            <p id="scheduler-feedback" class="feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">What Just Happened</p>
+            <h2 id="scheduler-step-title">Ready to admit a process</h2>
+            <p id="scheduler-step-summary">Press Advance Process to watch the process move through the scheduler diagram.</p>
+            <ul id="scheduler-step-details" class="cycle-details">
+              <li>The process begins in the New State.</li>
+              <li>The operating system decides when it is admitted into the Ready Queue.</li>
+            </ul>
+            <button id="replay-scheduler-route" class="secondary-button route-button" type="button">Replay Route</button>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">Mission</p>
+            <h2>Trace a Process</h2>
+            <p>Watch one process move through admission, processor selection, interruption, input and output waiting, and termination.</p>
+            <div class="progress-track">
+              <span id="scheduler-progress-fill"></span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="memory-section" class="workspace lab-section hidden" data-section-panel="memory">
+        <section class="machine-area" aria-label="Memory management simulation">
+          <div class="program-strip">
+            <div>
+              <p class="eyebrow">Scenario</p>
+              <h2 id="memory-scenario-title">A program asks for data</h2>
+              <p id="memory-scenario-summary">Translate virtual addresses into physical memory frames, watch the fast address cache help, and see what happens when a page is missing.</p>
+            </div>
+            <div class="cycle-controls">
+              <button id="memory-reset-button" class="icon-button" type="button">Reset</button>
+              <button id="memory-step-button" class="primary-button" type="button">Translate Address</button>
+            </div>
+          </div>
+
+          <div class="memory-diagram" id="memory-diagram">
+            <button class="memory-hotspot virtual-address" type="button" data-memory-component="virtualAddress">
+              <span>Virtual Address</span>
+              <small>Address used by the program</small>
+              <strong id="virtual-address-value">Page 2, Offset 14</strong>
+            </button>
+            <button class="memory-hotspot address-cache" type="button" data-memory-component="addressCache">
+              <span>Address Translation Cache</span>
+              <small>Fast page lookup</small>
+              <strong id="address-cache-value">Page 1 -> Frame 3</strong>
+            </button>
+            <button class="memory-hotspot page-table" type="button" data-memory-component="pageTable">
+              <span>Page Table</span>
+              <small>Maps virtual pages to frames</small>
+              <strong id="page-table-value">Page 2 -> Frame 5</strong>
+            </button>
+            <button class="memory-hotspot physical-memory" type="button" data-memory-component="physicalMemory">
+              <span>Physical Memory</span>
+              <small>Actual memory frames</small>
+              <strong id="physical-memory-value">Frame 5</strong>
+            </button>
+            <button class="memory-hotspot page-fault" type="button" data-memory-component="pageFault">
+              <span>Page Fault</span>
+              <small>Page is not loaded</small>
+              <strong id="page-fault-value">No fault yet</strong>
+            </button>
+            <button class="memory-hotspot backing-store" type="button" data-memory-component="backingStore">
+              <span>Backing Store</span>
+              <small>Storage used when memory is missing a page</small>
+            </button>
+            <button class="memory-hotspot replacement-policy" type="button" data-memory-component="replacementPolicy">
+              <span>Replacement Policy</span>
+              <small>Chooses a frame to reuse</small>
+              <strong id="replacement-policy-value">Second chance</strong>
+            </button>
+            <button class="memory-hotspot physical-address" type="button" data-memory-component="physicalAddress">
+              <span>Physical Address</span>
+              <small>Frame plus offset</small>
+              <strong id="physical-address-value">-</strong>
+            </button>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div id="memory-explore-panel">
+            <p class="eyebrow">Explore</p>
+            <h2 id="memory-component-title">Click a memory part</h2>
+            <p id="memory-component-description">Select a virtual address, page table, address translation cache, physical memory, page fault, or replacement policy to learn its role.</p>
+            <div class="example-box">
+              <span>Current example</span>
+              <p id="memory-component-example">Try clicking Virtual Address, Address Translation Cache, Page Table, Physical Memory, or Page Fault.</p>
+            </div>
+          </div>
+
+          <div id="memory-question-panel" class="question-panel hidden">
+            <p class="eyebrow" id="memory-question-mode-label">Practice</p>
+            <h2 id="memory-question-title">Find the memory part</h2>
+            <p id="memory-question-prompt"></p>
+            <div class="question-actions">
+              <button id="memory-hint-button" class="secondary-button" type="button">Hint</button>
+              <button id="memory-next-question-button" class="primary-button" type="button">Next Question</button>
+            </div>
+            <div id="memory-challenge-stats" class="challenge-stats hidden">
+              <span>Score <strong id="memory-challenge-score">0</strong></span>
+              <span>Streak <strong id="memory-challenge-streak">0</strong></span>
+              <span>Accuracy <strong id="memory-challenge-accuracy">0%</strong></span>
+            </div>
+            <p id="memory-feedback" class="feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">What Just Happened</p>
+            <h2 id="memory-step-title">Ready to translate an address</h2>
+            <p id="memory-step-summary">Press Translate Address to follow the path from a program's virtual address to a real location in physical memory.</p>
+            <ul id="memory-step-details" class="cycle-details">
+              <li>The program starts with a virtual address, not a physical address.</li>
+              <li>The operating system and hardware cooperate to translate it safely.</li>
+            </ul>
+            <button id="replay-memory-route" class="secondary-button route-button" type="button">Replay Route</button>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">Mission</p>
+            <h2>Translate Memory</h2>
+            <p>Step through fast address lookup, page table lookup, page faults, and replacement so virtual memory becomes visible.</p>
+            <div class="progress-track">
+              <span id="memory-progress-fill"></span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="deadlock-section" class="workspace lab-section hidden" data-section-panel="deadlock">
+        <section class="machine-area" aria-label="Deadlock detection simulation">
+          <div class="program-strip">
+            <div>
+              <p class="eyebrow">Scenario</p>
+              <h2 id="deadlock-scenario-title">Processes begin sharing resources</h2>
+              <p id="deadlock-scenario-summary">Watch processes request resources, form a circular wait, and see how detection or prevention can resolve the problem.</p>
+            </div>
+            <div class="cycle-controls">
+              <button id="deadlock-reset-button" class="icon-button" type="button">Reset</button>
+              <button id="deadlock-step-button" class="primary-button" type="button">Advance Graph</button>
+            </div>
+          </div>
+
+          <div class="deadlock-diagram" id="deadlock-diagram">
+            <button class="deadlock-hotspot process-one" type="button" data-deadlock-component="processOne">
+              <span>Process One</span>
+              <small id="process-one-state">Holding Resource A</small>
+            </button>
+            <button class="deadlock-hotspot process-two" type="button" data-deadlock-component="processTwo">
+              <span>Process Two</span>
+              <small id="process-two-state">Holding Resource B</small>
+            </button>
+            <button class="deadlock-hotspot resource-a" type="button" data-deadlock-component="resourceA">
+              <span>Resource A</span>
+              <small id="resource-a-state">Assigned to Process One</small>
+            </button>
+            <button class="deadlock-hotspot resource-b" type="button" data-deadlock-component="resourceB">
+              <span>Resource B</span>
+              <small id="resource-b-state">Assigned to Process Two</small>
+            </button>
+            <button class="deadlock-hotspot request-edge-a" type="button" data-deadlock-component="requestEdge">
+              <span>Request Edge</span>
+              <small id="request-edge-state">Process One waits for Resource B</small>
+            </button>
+            <button class="deadlock-hotspot assignment-edge-a" type="button" data-deadlock-component="assignmentEdge">
+              <span>Assignment Edge</span>
+              <small id="assignment-edge-state">Resource A belongs to Process One</small>
+            </button>
+            <button class="deadlock-hotspot circular-wait" type="button" data-deadlock-component="circularWait">
+              <span>Circular Wait</span>
+              <small id="circular-wait-state">No cycle yet</small>
+            </button>
+            <button class="deadlock-hotspot detection" type="button" data-deadlock-component="detection">
+              <span>Deadlock Detection</span>
+              <small>Finds cycles in the wait graph</small>
+            </button>
+            <button class="deadlock-hotspot prevention" type="button" data-deadlock-component="prevention">
+              <span>Deadlock Prevention</span>
+              <small>Breaks a necessary condition</small>
+            </button>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div id="deadlock-explore-panel">
+            <p class="eyebrow">Explore</p>
+            <h2 id="deadlock-component-title">Click a deadlock part</h2>
+            <p id="deadlock-component-description">Select a process, resource, edge, circular wait, detection, or prevention to learn what role it plays.</p>
+            <div class="example-box">
+              <span>Current example</span>
+              <p id="deadlock-component-example">Try clicking Request Edge, Assignment Edge, Circular Wait, Deadlock Detection, or Deadlock Prevention.</p>
+            </div>
+          </div>
+
+          <div id="deadlock-question-panel" class="question-panel hidden">
+            <p class="eyebrow" id="deadlock-question-mode-label">Practice</p>
+            <h2 id="deadlock-question-title">Find the deadlock part</h2>
+            <p id="deadlock-question-prompt"></p>
+            <div class="question-actions">
+              <button id="deadlock-hint-button" class="secondary-button" type="button">Hint</button>
+              <button id="deadlock-next-question-button" class="primary-button" type="button">Next Question</button>
+            </div>
+            <div id="deadlock-challenge-stats" class="challenge-stats hidden">
+              <span>Score <strong id="deadlock-challenge-score">0</strong></span>
+              <span>Streak <strong id="deadlock-challenge-streak">0</strong></span>
+              <span>Accuracy <strong id="deadlock-challenge-accuracy">0%</strong></span>
+            </div>
+            <p id="deadlock-feedback" class="feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">What Just Happened</p>
+            <h2 id="deadlock-step-title">Ready to build the graph</h2>
+            <p id="deadlock-step-summary">Press Advance Graph to watch resource ownership and waiting relationships turn into a deadlock.</p>
+            <ul id="deadlock-step-details" class="cycle-details">
+              <li>Each process can hold one resource while asking for another.</li>
+              <li>A deadlock appears when every process in a cycle is waiting for another process in that same cycle.</li>
+            </ul>
+            <button id="replay-deadlock-route" class="secondary-button route-button" type="button">Replay Route</button>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">Mission</p>
+            <h2>Detect a Deadlock</h2>
+            <p>Follow resource requests, identify circular wait, and compare detection with prevention.</p>
+            <div class="progress-track">
+              <span id="deadlock-progress-fill"></span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="protection-section" class="workspace lab-section hidden" data-section-panel="protection">
+        <section class="machine-area" aria-label="Protection and security simulation">
+          <div class="program-strip">
+            <div>
+              <p class="eyebrow">Scenario</p>
+              <h2 id="protection-scenario-title">A process requests a protected file</h2>
+              <p id="protection-scenario-summary">Follow identity checking, access rights, policy decisions, enforcement mechanisms, and encryption as a process asks to use a protected resource.</p>
+            </div>
+            <div class="cycle-controls">
+              <button id="protection-reset-button" class="icon-button" type="button">Reset</button>
+              <button id="protection-step-button" class="primary-button" type="button">Check Access</button>
+            </div>
+          </div>
+
+          <div class="protection-diagram" id="protection-diagram">
+            <button class="protection-hotspot subject" type="button" data-protection-component="subject">
+              <span>Subject</span>
+              <small id="subject-state">User process</small>
+            </button>
+            <button class="protection-hotspot object" type="button" data-protection-component="object">
+              <span>Object</span>
+              <small id="object-state">Grades file</small>
+            </button>
+            <button class="protection-hotspot authentication" type="button" data-protection-component="authentication">
+              <span>Authentication</span>
+              <small id="authentication-state">Identity unknown</small>
+            </button>
+            <button class="protection-hotspot authorization" type="button" data-protection-component="authorization">
+              <span>Authorization</span>
+              <small id="authorization-state">Rights unchecked</small>
+            </button>
+            <button class="protection-hotspot access-matrix" type="button" data-protection-component="accessMatrix">
+              <span>Access Matrix</span>
+              <small id="access-matrix-state">Read allowed, write denied</small>
+            </button>
+            <button class="protection-hotspot policy" type="button" data-protection-component="policy">
+              <span>Policy</span>
+              <small id="policy-state">What should be allowed?</small>
+            </button>
+            <button class="protection-hotspot mechanism" type="button" data-protection-component="mechanism">
+              <span>Mechanism</span>
+              <small id="mechanism-state">How is it enforced?</small>
+            </button>
+            <button class="protection-hotspot encryption" type="button" data-protection-component="encryption">
+              <span>Encryption</span>
+              <small id="encryption-state">Protects data contents</small>
+            </button>
+            <button class="protection-hotspot decision" type="button" data-protection-component="decision">
+              <span>Access Decision</span>
+              <small id="decision-state">Pending</small>
+            </button>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div id="protection-explore-panel">
+            <p class="eyebrow">Explore</p>
+            <h2 id="protection-component-title">Click a protection part</h2>
+            <p id="protection-component-description">Select a subject, object, access matrix, policy, mechanism, authentication, authorization, or encryption to learn what it does.</p>
+            <div class="example-box">
+              <span>Current example</span>
+              <p id="protection-component-example">Try clicking Access Matrix, Policy, Mechanism, Authentication, Authorization, or Encryption.</p>
+            </div>
+          </div>
+
+          <div id="protection-question-panel" class="question-panel hidden">
+            <p class="eyebrow" id="protection-question-mode-label">Practice</p>
+            <h2 id="protection-question-title">Find the protection part</h2>
+            <p id="protection-question-prompt"></p>
+            <div class="question-actions">
+              <button id="protection-hint-button" class="secondary-button" type="button">Hint</button>
+              <button id="protection-next-question-button" class="primary-button" type="button">Next Question</button>
+            </div>
+            <div id="protection-challenge-stats" class="challenge-stats hidden">
+              <span>Score <strong id="protection-challenge-score">0</strong></span>
+              <span>Streak <strong id="protection-challenge-streak">0</strong></span>
+              <span>Accuracy <strong id="protection-challenge-accuracy">0%</strong></span>
+            </div>
+            <p id="protection-feedback" class="feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">What Just Happened</p>
+            <h2 id="protection-step-title">Ready to check access</h2>
+            <p id="protection-step-summary">Press Check Access to follow a request from identity checking to a final allow or deny decision.</p>
+            <ul id="protection-step-details" class="cycle-details">
+              <li>A subject asks to perform an operation on an object.</li>
+              <li>The system must check identity, rights, and enforcement rules before allowing access.</li>
+            </ul>
+            <button id="replay-protection-route" class="secondary-button route-button" type="button">Replay Route</button>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">Mission</p>
+            <h2>Control Access</h2>
+            <p>Trace the difference between authentication, authorization, access control, policy, mechanism, and encryption.</p>
+            <div class="progress-track">
+              <span id="protection-progress-fill"></span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="io-section" class="workspace lab-section hidden" data-section-panel="io">
+        <section class="machine-area" aria-label="Input and output simulation">
+          <div class="program-strip">
+            <div>
+              <p class="eyebrow">Scenario</p>
+              <h2 id="io-scenario-title">A process asks for device work</h2>
+            <p id="io-scenario-summary">Follow a request from a user process through the operating system, device driver, controller, device, interrupt, buffer, cache, and spool queue.</p>
+            </div>
+            <div class="cycle-controls">
+              <button id="io-reset-button" class="icon-button" type="button">Reset</button>
+              <button id="io-step-button" class="primary-button" type="button">Run Device Request</button>
+            </div>
+          </div>
+
+          <div class="io-diagram" id="io-diagram">
+            <button class="io-hotspot io-process" type="button" data-io-component="process">
+              <span>User Process</span>
+              <small id="io-process-state">Requests device work</small>
+            </button>
+            <button class="io-hotspot io-kernel" type="button" data-io-component="kernel">
+              <span>Operating System Kernel</span>
+              <small id="io-kernel-state">Receives request</small>
+            </button>
+            <button class="io-hotspot io-driver" type="button" data-io-component="driver">
+              <span>Device Driver</span>
+              <small id="io-driver-state">Translates request</small>
+            </button>
+            <button class="io-hotspot io-controller" type="button" data-io-component="controller">
+              <span>Device Controller</span>
+              <small id="io-controller-state">Controls hardware</small>
+            </button>
+            <button class="io-hotspot io-device" type="button" data-io-component="device">
+              <span>Device</span>
+              <small id="io-device-state">Working in parallel</small>
+            </button>
+            <button class="io-hotspot io-interrupt" type="button" data-io-component="interrupt">
+              <span>Interrupt</span>
+              <small id="io-interrupt-state">No interrupt yet</small>
+            </button>
+            <button class="io-hotspot io-buffer" type="button" data-io-component="buffer">
+              <span>Buffer</span>
+              <small id="io-buffer-state">Temporary transfer area</small>
+            </button>
+            <button class="io-hotspot io-cache" type="button" data-io-component="cache">
+              <span>Cache</span>
+              <small id="io-cache-state">Reusable copy</small>
+            </button>
+            <button class="io-hotspot io-spool" type="button" data-io-component="spool">
+              <span>Spool Queue</span>
+              <small id="io-spool-state">Ordered device jobs</small>
+            </button>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div id="io-explore-panel">
+            <p class="eyebrow">Explore</p>
+            <h2 id="io-component-title">Click an input and output part</h2>
+            <p id="io-component-description">Select the user process, kernel, device driver, controller, device, interrupt, buffer, cache, or spool queue to learn what it does.</p>
+            <div class="example-box">
+              <span>Current example</span>
+              <p id="io-component-example">Try clicking Device Driver, Device Controller, Interrupt, Buffer, Cache, or Spool Queue.</p>
+            </div>
+          </div>
+
+          <div id="io-question-panel" class="question-panel hidden">
+            <p class="eyebrow" id="io-question-mode-label">Practice</p>
+            <h2 id="io-question-title">Find the input and output part</h2>
+            <p id="io-question-prompt"></p>
+            <div class="question-actions">
+              <button id="io-hint-button" class="secondary-button" type="button">Hint</button>
+              <button id="io-next-question-button" class="primary-button" type="button">Next Question</button>
+            </div>
+            <div id="io-challenge-stats" class="challenge-stats hidden">
+              <span>Score <strong id="io-challenge-score">0</strong></span>
+              <span>Streak <strong id="io-challenge-streak">0</strong></span>
+              <span>Accuracy <strong id="io-challenge-accuracy">0%</strong></span>
+            </div>
+            <p id="io-feedback" class="feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">What Just Happened</p>
+            <h2 id="io-step-title">Ready to start a device request</h2>
+            <p id="io-step-summary">Press Run Device Request to watch the operating system start device work and later respond to an interrupt.</p>
+            <ul id="io-step-details" class="cycle-details">
+              <li>The process asks the operating system for device work.</li>
+              <li>The device can work in parallel while the processor runs other code.</li>
+            </ul>
+            <button id="replay-io-route" class="secondary-button route-button" type="button">Replay Route</button>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">Mission</p>
+            <h2>Handle Device Work</h2>
+            <p>Trace how device requests move through software and hardware, and compare buffering, caching, and spool queues.</p>
+            <div class="progress-track">
+              <span id="io-progress-fill"></span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="file-system-section" class="workspace lab-section hidden generic-lab" data-section-panel="fileSystem" data-generic-lab="fileSystem">
+        <section class="machine-area" aria-label="File system simulation">
+          <div class="program-strip">
+            <div>
+              <p class="eyebrow">Scenario</p>
+              <h2 data-generic-field="scenarioTitle">Opening a file</h2>
+              <p data-generic-field="scenarioSummary">Follow a file request from a path name through directories, metadata, allocation, storage blocks, free-space tracking, and cache.</p>
+            </div>
+            <div class="cycle-controls">
+              <button class="icon-button" type="button" data-generic-action="reset">Reset</button>
+              <button class="primary-button" type="button" data-generic-action="step">Trace File</button>
+            </div>
+          </div>
+
+          <div class="system-diagram file-system-diagram" id="file-system-diagram">
+            <button class="generic-hotspot file-process" type="button" data-generic-component="process"><span>Process</span><small data-generic-state="process">Requests file</small></button>
+            <button class="generic-hotspot file-path" type="button" data-generic-component="path"><span>Path Name</span><small data-generic-state="path">/courses/notes.txt</small></button>
+            <button class="generic-hotspot file-directory" type="button" data-generic-component="directory"><span>Directory</span><small data-generic-state="directory">Maps name to file</small></button>
+            <button class="generic-hotspot file-control-block" type="button" data-generic-component="fileControlBlock"><span>File Control Block</span><small data-generic-state="fileControlBlock">Metadata record</small></button>
+            <button class="generic-hotspot file-allocation" type="button" data-generic-component="allocation"><span>Allocation Method</span><small data-generic-state="allocation">Finds blocks</small></button>
+            <button class="generic-hotspot file-storage" type="button" data-generic-component="storageBlocks"><span>Storage Blocks</span><small data-generic-state="storageBlocks">File contents</small></button>
+            <button class="generic-hotspot file-free-space" type="button" data-generic-component="freeSpace"><span>Free Space</span><small data-generic-state="freeSpace">Unused blocks</small></button>
+            <button class="generic-hotspot file-cache" type="button" data-generic-component="cache"><span>File Cache</span><small data-generic-state="cache">Recent data</small></button>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div data-generic-panel="explore">
+            <p class="eyebrow">Explore</p>
+            <h2 data-generic-field="componentTitle">Click a file-system part</h2>
+            <p data-generic-field="componentDescription">Select a part to learn how the operating system turns names into stored data.</p>
+            <div class="example-box">
+              <span>Current example</span>
+              <p data-generic-field="componentExample">Try clicking Directory, File Control Block, Allocation Method, Free Space, or File Cache.</p>
+            </div>
+          </div>
+
+          <div class="question-panel hidden" data-generic-panel="question">
+            <p class="eyebrow" data-generic-field="questionModeLabel">Practice</p>
+            <h2 data-generic-field="questionTitle">Find the file-system part</h2>
+            <p data-generic-field="questionPrompt"></p>
+            <div class="question-actions">
+              <button class="secondary-button" type="button" data-generic-action="hint">Hint</button>
+              <button class="primary-button" type="button" data-generic-action="next">Next Question</button>
+            </div>
+            <div class="challenge-stats hidden" data-generic-panel="challengeStats">
+              <span>Score <strong data-generic-field="challengeScore">0</strong></span>
+              <span>Streak <strong data-generic-field="challengeStreak">0</strong></span>
+              <span>Accuracy <strong data-generic-field="challengeAccuracy">0%</strong></span>
+            </div>
+            <p class="feedback" aria-live="polite" data-generic-field="feedback"></p>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">What Just Happened</p>
+            <h2 data-generic-field="stepTitle">Ready to trace a file</h2>
+            <p data-generic-field="stepSummary">Press Trace File to follow a file request through the file-system structures.</p>
+            <ul class="cycle-details" data-generic-field="stepDetails">
+              <li>A process starts with a human-readable path name.</li>
+              <li>The file system must find metadata before it can reach the stored bytes.</li>
+            </ul>
+            <button class="secondary-button route-button" type="button" data-generic-action="replay">Replay Route</button>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">Mission</p>
+            <h2>Trace File Access</h2>
+            <p>Connect file names, metadata, allocation, blocks, free space, and cache behavior.</p>
+            <div class="progress-track"><span data-generic-field="progressFill"></span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="concurrency-section" class="workspace lab-section hidden generic-lab" data-section-panel="concurrency" data-generic-lab="concurrency">
+        <section class="machine-area" aria-label="Concurrency simulation">
+          <div class="program-strip">
+            <div>
+              <p class="eyebrow">Scenario</p>
+              <h2 data-generic-field="scenarioTitle">Two tasks share data</h2>
+              <p data-generic-field="scenarioSummary">Follow two threads as they run concurrently, communicate, and compete for shared data.</p>
+            </div>
+            <div class="cycle-controls">
+              <button class="icon-button" type="button" data-generic-action="reset">Reset</button>
+              <button class="primary-button" type="button" data-generic-action="step">Run Tasks</button>
+            </div>
+          </div>
+
+          <div class="system-diagram concurrency-diagram" id="concurrency-diagram">
+            <button class="generic-hotspot conc-process" type="button" data-generic-component="process"><span>Process</span><small data-generic-state="process">Owns resources</small></button>
+            <button class="generic-hotspot conc-thread-a" type="button" data-generic-component="threadA"><span>Thread A</span><small data-generic-state="threadA">Ready to run</small></button>
+            <button class="generic-hotspot conc-thread-b" type="button" data-generic-component="threadB"><span>Thread B</span><small data-generic-state="threadB">Ready to run</small></button>
+            <button class="generic-hotspot conc-scheduler" type="button" data-generic-component="scheduler"><span>Scheduler</span><small data-generic-state="scheduler">Chooses work</small></button>
+            <button class="generic-hotspot conc-shared-memory" type="button" data-generic-component="sharedMemory"><span>Shared Memory</span><small data-generic-state="sharedMemory">Common data</small></button>
+            <button class="generic-hotspot conc-message-passing" type="button" data-generic-component="messagePassing"><span>Message Passing</span><small data-generic-state="messagePassing">Data by messages</small></button>
+            <button class="generic-hotspot conc-readers-writers" type="button" data-generic-component="readersWriters"><span>Readers/Writers</span><small data-generic-state="readersWriters">Sharing rule</small></button>
+            <button class="generic-hotspot conc-starvation" type="button" data-generic-component="starvation"><span>Starvation</span><small data-generic-state="starvation">Waiting too long</small></button>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div data-generic-panel="explore">
+            <p class="eyebrow">Explore</p>
+            <h2 data-generic-field="componentTitle">Click a concurrency part</h2>
+            <p data-generic-field="componentDescription">Select a part to learn how concurrent work shares resources without losing order or fairness.</p>
+            <div class="example-box">
+              <span>Current example</span>
+              <p data-generic-field="componentExample">Try clicking Thread A, Shared Memory, Message Passing, Readers/Writers, or Starvation.</p>
+            </div>
+          </div>
+
+          <div class="question-panel hidden" data-generic-panel="question">
+            <p class="eyebrow" data-generic-field="questionModeLabel">Practice</p>
+            <h2 data-generic-field="questionTitle">Find the concurrency part</h2>
+            <p data-generic-field="questionPrompt"></p>
+            <div class="question-actions">
+              <button class="secondary-button" type="button" data-generic-action="hint">Hint</button>
+              <button class="primary-button" type="button" data-generic-action="next">Next Question</button>
+            </div>
+            <div class="challenge-stats hidden" data-generic-panel="challengeStats">
+              <span>Score <strong data-generic-field="challengeScore">0</strong></span>
+              <span>Streak <strong data-generic-field="challengeStreak">0</strong></span>
+              <span>Accuracy <strong data-generic-field="challengeAccuracy">0%</strong></span>
+            </div>
+            <p class="feedback" aria-live="polite" data-generic-field="feedback"></p>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">What Just Happened</p>
+            <h2 data-generic-field="stepTitle">Ready to run concurrently</h2>
+            <p data-generic-field="stepSummary">Press Run Tasks to see how the operating system coordinates work that overlaps in time.</p>
+            <ul class="cycle-details" data-generic-field="stepDetails">
+              <li>A process can contain more than one thread of execution.</li>
+              <li>Concurrent work can improve responsiveness, but shared data must be coordinated.</li>
+            </ul>
+            <button class="secondary-button route-button" type="button" data-generic-action="replay">Replay Route</button>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">Mission</p>
+            <h2>Coordinate Concurrent Work</h2>
+            <p>Trace how threads, scheduling, shared memory, message passing, and fairness interact.</p>
+            <div class="progress-track"><span data-generic-field="progressFill"></span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="storage-scheduling-section" class="workspace lab-section hidden generic-lab" data-section-panel="storageScheduling" data-generic-lab="storageScheduling">
+        <section class="machine-area" aria-label="Storage scheduling simulation">
+          <div class="program-strip">
+            <div>
+              <p class="eyebrow">Scenario</p>
+              <h2 data-generic-field="scenarioTitle">Disk requests are waiting</h2>
+              <p data-generic-field="scenarioSummary">Follow how the operating system orders storage requests to reduce movement and improve response time.</p>
+            </div>
+            <div class="cycle-controls">
+              <button class="icon-button" type="button" data-generic-action="reset">Reset</button>
+              <button class="primary-button" type="button" data-generic-action="step">Schedule Requests</button>
+            </div>
+          </div>
+
+          <div class="system-diagram storage-diagram" id="storage-scheduling-diagram">
+            <button class="generic-hotspot storage-queue" type="button" data-generic-component="requestQueue"><span>Request Queue</span><small data-generic-state="requestQueue">Requests waiting</small></button>
+            <button class="generic-hotspot storage-head" type="button" data-generic-component="diskHead"><span>Disk Head</span><small data-generic-state="diskHead">At track 50</small></button>
+            <button class="generic-hotspot storage-seek" type="button" data-generic-component="seekTime"><span>Seek Time</span><small data-generic-state="seekTime">Movement cost</small></button>
+            <button class="generic-hotspot storage-first" type="button" data-generic-component="firstComeFirstServed"><span>First-Come First-Served</span><small data-generic-state="firstComeFirstServed">Arrival order</small></button>
+            <button class="generic-hotspot storage-shortest" type="button" data-generic-component="shortestSeek"><span>Shortest Seek First</span><small data-generic-state="shortestSeek">Nearest request</small></button>
+            <button class="generic-hotspot storage-scan" type="button" data-generic-component="scan"><span>Scan Scheduling</span><small data-generic-state="scan">Elevator sweep</small></button>
+            <button class="generic-hotspot storage-bandwidth" type="button" data-generic-component="bandwidth"><span>Bandwidth</span><small data-generic-state="bandwidth">More useful transfer</small></button>
+            <button class="generic-hotspot storage-response" type="button" data-generic-component="responseTime"><span>Response Time</span><small data-generic-state="responseTime">Wait plus service</small></button>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div data-generic-panel="explore">
+            <p class="eyebrow">Explore</p>
+            <h2 data-generic-field="componentTitle">Click a storage-scheduling part</h2>
+            <p data-generic-field="componentDescription">Select a part to learn how disk request ordering changes movement, throughput, and waiting time.</p>
+            <div class="example-box">
+              <span>Current example</span>
+              <p data-generic-field="componentExample">Try clicking Request Queue, Disk Head, Seek Time, Shortest Seek First, Scan Scheduling, Bandwidth, or Response Time.</p>
+            </div>
+          </div>
+
+          <div class="question-panel hidden" data-generic-panel="question">
+            <p class="eyebrow" data-generic-field="questionModeLabel">Practice</p>
+            <h2 data-generic-field="questionTitle">Find the storage-scheduling part</h2>
+            <p data-generic-field="questionPrompt"></p>
+            <div class="question-actions">
+              <button class="secondary-button" type="button" data-generic-action="hint">Hint</button>
+              <button class="primary-button" type="button" data-generic-action="next">Next Question</button>
+            </div>
+            <div class="challenge-stats hidden" data-generic-panel="challengeStats">
+              <span>Score <strong data-generic-field="challengeScore">0</strong></span>
+              <span>Streak <strong data-generic-field="challengeStreak">0</strong></span>
+              <span>Accuracy <strong data-generic-field="challengeAccuracy">0%</strong></span>
+            </div>
+            <p class="feedback" aria-live="polite" data-generic-field="feedback"></p>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">What Just Happened</p>
+            <h2 data-generic-field="stepTitle">Ready to schedule requests</h2>
+            <p data-generic-field="stepSummary">Press Schedule Requests to see why request order changes performance.</p>
+            <ul class="cycle-details" data-generic-field="stepDetails">
+              <li>Storage requests wait in a queue until the device can serve them.</li>
+              <li>Changing the service order can reduce seek movement and change response time.</li>
+            </ul>
+            <button class="secondary-button route-button" type="button" data-generic-action="replay">Replay Route</button>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">Mission</p>
+            <h2>Order Storage Requests</h2>
+            <p>Compare arrival order, nearest-request choice, scan-style sweeps, bandwidth, and response time.</p>
+            <div class="progress-track"><span data-generic-field="progressFill"></span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="os-services-section" class="workspace lab-section hidden generic-lab" data-section-panel="osServices" data-generic-lab="osServices">
+        <section class="machine-area" aria-label="Operating system services simulation">
+          <div class="program-strip">
+            <div>
+              <p class="eyebrow">Scenario</p>
+              <h2 data-generic-field="scenarioTitle">A program asks the operating system for help</h2>
+              <p data-generic-field="scenarioSummary">Follow a request from the shell or user interface, through a user program, across the system-call boundary, and into protected operating-system services.</p>
+            </div>
+            <div class="cycle-controls">
+              <button class="icon-button" type="button" data-generic-action="reset">Reset</button>
+              <button class="primary-button" type="button" data-generic-action="step">Run Service Call</button>
+            </div>
+          </div>
+
+          <div class="system-diagram os-services-diagram" id="os-services-diagram">
+            <button class="generic-hotspot service-shell" type="button" data-generic-component="shell"><span>Shell or User Interface</span><small data-generic-state="shell">User command</small></button>
+            <button class="generic-hotspot service-application" type="button" data-generic-component="application"><span>User Program</span><small data-generic-state="application">Requests service</small></button>
+            <button class="generic-hotspot service-system-call" type="button" data-generic-component="systemCall"><span>System-Call Boundary</span><small data-generic-state="systemCall">Protected entry</small></button>
+            <button class="generic-hotspot service-program" type="button" data-generic-component="programExecution"><span>Program Execution</span><small data-generic-state="programExecution">Start or stop</small></button>
+            <button class="generic-hotspot service-file" type="button" data-generic-component="fileOperations"><span>File Operations</span><small data-generic-state="fileOperations">Open, read, write</small></button>
+            <button class="generic-hotspot service-io" type="button" data-generic-component="inputOutput"><span>Device Input and Output</span><small data-generic-state="inputOutput">Device work</small></button>
+            <button class="generic-hotspot service-communication" type="button" data-generic-component="communication"><span>Communication</span><small data-generic-state="communication">Processes exchange data</small></button>
+            <button class="generic-hotspot service-error" type="button" data-generic-component="errorDetection"><span>Error Detection</span><small data-generic-state="errorDetection">Report failures</small></button>
+            <button class="generic-hotspot service-resource" type="button" data-generic-component="resourceAllocation"><span>Resource Allocation</span><small data-generic-state="resourceAllocation">Share processor and memory</small></button>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div data-generic-panel="explore">
+            <p class="eyebrow">Explore</p>
+            <h2 data-generic-field="componentTitle">Click an operating-system service</h2>
+            <p data-generic-field="componentDescription">Select a service to learn how programs cross into the operating system to get protected work done.</p>
+            <div class="example-box">
+              <span>Current example</span>
+              <p data-generic-field="componentExample">Try clicking System-Call Boundary, Program Execution, File Operations, Device Input and Output, Communication, Error Detection, or Resource Allocation.</p>
+            </div>
+          </div>
+
+          <div class="question-panel hidden" data-generic-panel="question">
+            <p class="eyebrow" data-generic-field="questionModeLabel">Practice</p>
+            <h2 data-generic-field="questionTitle">Find the operating-system service</h2>
+            <p data-generic-field="questionPrompt"></p>
+            <div class="question-actions">
+              <button class="secondary-button" type="button" data-generic-action="hint">Hint</button>
+              <button class="primary-button" type="button" data-generic-action="next">Next Question</button>
+            </div>
+            <div class="challenge-stats hidden" data-generic-panel="challengeStats">
+              <span>Score <strong data-generic-field="challengeScore">0</strong></span>
+              <span>Streak <strong data-generic-field="challengeStreak">0</strong></span>
+              <span>Accuracy <strong data-generic-field="challengeAccuracy">0%</strong></span>
+            </div>
+            <p class="feedback" aria-live="polite" data-generic-field="feedback"></p>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">What Just Happened</p>
+            <h2 data-generic-field="stepTitle">Ready to request a service</h2>
+            <p data-generic-field="stepSummary">Press Run Service Call to follow how user programs request protected operating-system services safely.</p>
+            <ul class="cycle-details" data-generic-field="stepDetails">
+              <li>User programs do not directly control protected hardware or kernel resources.</li>
+              <li>They request services through the controlled system-call boundary.</li>
+            </ul>
+            <button class="secondary-button route-button" type="button" data-generic-action="replay">Replay Route</button>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">Mission</p>
+            <h2>Use Operating-System Services</h2>
+            <p>Trace how commands and user programs reach protected services for files, devices, communication, resources, and error handling.</p>
+            <div class="progress-track"><span data-generic-field="progressFill"></span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="distributed-systems-section" class="workspace lab-section hidden generic-lab" data-section-panel="distributedSystems" data-generic-lab="distributedSystems">
+        <section class="machine-area" aria-label="Distributed systems simulation">
+          <div class="program-strip">
+            <div>
+              <p class="eyebrow">Scenario</p>
+              <h2 data-generic-field="scenarioTitle">A service spans several machines</h2>
+              <p data-generic-field="scenarioSummary">Follow a request across networked computers that coordinate by messages while sharing resources and handling failures.</p>
+            </div>
+            <div class="cycle-controls">
+              <button class="icon-button" type="button" data-generic-action="reset">Reset</button>
+              <button class="primary-button" type="button" data-generic-action="step">Send Request</button>
+            </div>
+          </div>
+
+          <div class="system-diagram distributed-diagram" id="distributed-systems-diagram">
+            <button class="generic-hotspot dist-client" type="button" data-generic-component="client"><span>Client</span><small data-generic-state="client">Starts request</small></button>
+            <button class="generic-hotspot dist-network" type="button" data-generic-component="network"><span>Network</span><small data-generic-state="network">Connects machines</small></button>
+            <button class="generic-hotspot dist-server-a" type="button" data-generic-component="serverA"><span>Server A</span><small data-generic-state="serverA">Receives work</small></button>
+            <button class="generic-hotspot dist-server-b" type="button" data-generic-component="serverB"><span>Server B</span><small data-generic-state="serverB">Backup service</small></button>
+            <button class="generic-hotspot dist-message" type="button" data-generic-component="messagePassing"><span>Message Passing</span><small data-generic-state="messagePassing">Sends data</small></button>
+            <button class="generic-hotspot dist-shared" type="button" data-generic-component="sharedResource"><span>Shared Resource</span><small data-generic-state="sharedResource">Common data</small></button>
+            <button class="generic-hotspot dist-transparency" type="button" data-generic-component="transparency"><span>Transparency</span><small data-generic-state="transparency">Hides location</small></button>
+            <button class="generic-hotspot dist-reliability" type="button" data-generic-component="reliability"><span>Reliability</span><small data-generic-state="reliability">Handles failure</small></button>
+            <button class="generic-hotspot dist-sync" type="button" data-generic-component="synchronization"><span>Synchronization</span><small data-generic-state="synchronization">Keeps order</small></button>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div data-generic-panel="explore">
+            <p class="eyebrow">Explore</p>
+            <h2 data-generic-field="componentTitle">Click a distributed-systems part</h2>
+            <p data-generic-field="componentDescription">Select a part to learn how multiple computers cooperate as one service.</p>
+            <div class="example-box">
+              <span>Current example</span>
+              <p data-generic-field="componentExample">Try clicking Network, Message Passing, Shared Resource, Transparency, Reliability, or Synchronization.</p>
+            </div>
+          </div>
+
+          <div class="question-panel hidden" data-generic-panel="question">
+            <p class="eyebrow" data-generic-field="questionModeLabel">Practice</p>
+            <h2 data-generic-field="questionTitle">Find the distributed-systems part</h2>
+            <p data-generic-field="questionPrompt"></p>
+            <div class="question-actions">
+              <button class="secondary-button" type="button" data-generic-action="hint">Hint</button>
+              <button class="primary-button" type="button" data-generic-action="next">Next Question</button>
+            </div>
+            <div class="challenge-stats hidden" data-generic-panel="challengeStats">
+              <span>Score <strong data-generic-field="challengeScore">0</strong></span>
+              <span>Streak <strong data-generic-field="challengeStreak">0</strong></span>
+              <span>Accuracy <strong data-generic-field="challengeAccuracy">0%</strong></span>
+            </div>
+            <p class="feedback" aria-live="polite" data-generic-field="feedback"></p>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">What Just Happened</p>
+            <h2 data-generic-field="stepTitle">Ready to send a distributed request</h2>
+            <p data-generic-field="stepSummary">Press Send Request to follow how networked machines coordinate through messages.</p>
+            <ul class="cycle-details" data-generic-field="stepDetails">
+              <li>A distributed system uses multiple computers connected by a network.</li>
+              <li>Coordination is harder because machines communicate through messages and may fail independently.</li>
+            </ul>
+            <button class="secondary-button route-button" type="button" data-generic-action="replay">Replay Route</button>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">Mission</p>
+            <h2>Coordinate Networked Machines</h2>
+            <p>Trace message passing, shared resources, transparency, reliability, and synchronization across machines.</p>
+            <div class="progress-track"><span data-generic-field="progressFill"></span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="startup-section" class="workspace lab-section hidden generic-lab" data-section-panel="startup" data-generic-lab="startup">
+        <section class="machine-area" aria-label="System startup simulation">
+          <div class="program-strip">
+            <div>
+              <p class="eyebrow">Scenario</p>
+              <h2 data-generic-field="scenarioTitle">Powering on a computer</h2>
+              <p data-generic-field="scenarioSummary">Follow control from firmware to the boot loader, kernel, hardware discovery, initialization, and user services.</p>
+            </div>
+            <div class="cycle-controls">
+              <button class="icon-button" type="button" data-generic-action="reset">Reset</button>
+              <button class="primary-button" type="button" data-generic-action="step">Start System</button>
+            </div>
+          </div>
+
+          <div class="system-diagram startup-diagram" id="startup-diagram">
+            <button class="generic-hotspot start-power" type="button" data-generic-component="power"><span>Power On</span><small data-generic-state="power">Hardware receives power</small></button>
+            <button class="generic-hotspot start-firmware" type="button" data-generic-component="firmware"><span>Firmware</span><small data-generic-state="firmware">Runs first</small></button>
+            <button class="generic-hotspot start-device-check" type="button" data-generic-component="deviceCheck"><span>Device Check</span><small data-generic-state="deviceCheck">Finds hardware</small></button>
+            <button class="generic-hotspot start-boot-loader" type="button" data-generic-component="bootLoader"><span>Boot Loader</span><small data-generic-state="bootLoader">Finds kernel</small></button>
+            <button class="generic-hotspot start-kernel" type="button" data-generic-component="kernel"><span>Kernel</span><small data-generic-state="kernel">Core loads</small></button>
+            <button class="generic-hotspot start-drivers" type="button" data-generic-component="drivers"><span>Device Drivers</span><small data-generic-state="drivers">Hardware support</small></button>
+            <button class="generic-hotspot start-services" type="button" data-generic-component="services"><span>System Services</span><small data-generic-state="services">Background work</small></button>
+            <button class="generic-hotspot start-login" type="button" data-generic-component="login"><span>Login</span><small data-generic-state="login">User session ready</small></button>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div data-generic-panel="explore">
+            <p class="eyebrow">Explore</p>
+            <h2 data-generic-field="componentTitle">Click a startup part</h2>
+            <p data-generic-field="componentDescription">Select a part to learn what it contributes while a computer starts up.</p>
+            <div class="example-box">
+              <span>Current example</span>
+              <p data-generic-field="componentExample">Try clicking Firmware, Boot Loader, Kernel, Device Drivers, or System Services.</p>
+            </div>
+          </div>
+
+          <div class="question-panel hidden" data-generic-panel="question">
+            <p class="eyebrow" data-generic-field="questionModeLabel">Practice</p>
+            <h2 data-generic-field="questionTitle">Find the startup part</h2>
+            <p data-generic-field="questionPrompt"></p>
+            <div class="question-actions">
+              <button class="secondary-button" type="button" data-generic-action="hint">Hint</button>
+              <button class="primary-button" type="button" data-generic-action="next">Next Question</button>
+            </div>
+            <div class="challenge-stats hidden" data-generic-panel="challengeStats">
+              <span>Score <strong data-generic-field="challengeScore">0</strong></span>
+              <span>Streak <strong data-generic-field="challengeStreak">0</strong></span>
+              <span>Accuracy <strong data-generic-field="challengeAccuracy">0%</strong></span>
+            </div>
+            <p class="feedback" aria-live="polite" data-generic-field="feedback"></p>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">What Just Happened</p>
+            <h2 data-generic-field="stepTitle">Ready to start</h2>
+            <p data-generic-field="stepSummary">Press Start System to follow the handoff from hardware startup to a usable operating system.</p>
+            <ul class="cycle-details" data-generic-field="stepDetails">
+              <li>Startup begins before the operating system is running.</li>
+              <li>Each step prepares the next layer to take control.</li>
+            </ul>
+            <button class="secondary-button route-button" type="button" data-generic-action="replay">Replay Route</button>
+          </div>
+
+          <div class="mission-card">
+            <p class="eyebrow">Mission</p>
+            <h2>Sequence Startup</h2>
+            <p>Trace how firmware, the boot loader, the kernel, drivers, services, and login fit together.</p>
+            <div class="progress-track"><span data-generic-field="progressFill"></span></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1964 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f7f4;
+  --ink: #17201c;
+  --muted: #5d6861;
+  --line: #c9d1cb;
+  --panel: #ffffff;
+  --panel-strong: #e7efe9;
+  --green: #2f7d5b;
+  --teal: #196f7a;
+  --amber: #b96f20;
+  --red: #b34242;
+  --blue: #315f9f;
+  --shadow: 0 16px 40px rgba(30, 44, 38, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+button {
+  font: inherit;
+}
+
+button,
+select,
+.hotspot,
+.scheduler-hotspot,
+.memory-hotspot,
+.deadlock-hotspot,
+.protection-hotspot,
+.io-hotspot,
+.generic-hotspot {
+  overflow-wrap: anywhere;
+}
+
+.app-shell {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.topbar,
+.program-strip,
+.workspace,
+.mode-bar,
+.module-tabs {
+  display: flex;
+  gap: 16px;
+}
+
+.topbar {
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.course,
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  letter-spacing: 0;
+}
+
+h2 {
+  margin-bottom: 10px;
+  font-size: 1.25rem;
+  letter-spacing: 0;
+}
+
+.mastery {
+  min-width: 140px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  text-align: right;
+}
+
+.mastery span,
+.mastery strong {
+  display: block;
+}
+
+.mastery span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.mastery strong {
+  font-size: 1.8rem;
+}
+
+.module-tabs,
+.mode-bar {
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.module-tab,
+.mode-button,
+.secondary-button,
+.icon-button,
+.primary-button {
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 16px;
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.module-tab:disabled {
+  color: #7f8983;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.module-tab.active,
+.mode-button.active {
+  border-color: var(--teal);
+  background: #dceced;
+}
+
+.primary-button {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+}
+
+.workspace {
+  align-items: stretch;
+  flex-direction: column;
+}
+
+.mode-bar.hidden {
+  display: none;
+}
+
+.lab-section.hidden {
+  display: none;
+}
+
+.home-section {
+  gap: 18px;
+}
+
+.home-hero {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.home-hero h2 {
+  margin-bottom: 8px;
+  font-size: 1.7rem;
+}
+
+.home-hero p:last-child {
+  max-width: 760px;
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.reset-progress-button {
+  margin-top: 16px;
+}
+
+.module-map {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.module-card {
+  display: grid;
+  gap: 10px;
+  min-height: 190px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  background: var(--panel);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.module-card:hover,
+.module-card:focus-visible {
+  border-color: var(--teal);
+  outline: none;
+}
+
+.module-order {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 999px;
+  background: #dceced;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.module-card > strong {
+  font-size: 1.1rem;
+}
+
+.module-card small {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.module-card small strong {
+  color: var(--ink);
+  font-size: inherit;
+}
+
+.mini-progress {
+  align-self: end;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dde6df;
+}
+
+.mini-progress span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+}
+
+.review-panel {
+  display: grid;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.section-progress-panel {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
+  gap: 16px;
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.section-progress-panel p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.section-progress-controls {
+  display: grid;
+  gap: 12px;
+}
+
+.section-progress-controls label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.section-progress-controls select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+
+.section-progress-meter {
+  display: grid;
+  gap: 8px;
+  border: 1px solid rgba(25, 111, 122, 0.3);
+  border-radius: 8px;
+  padding: 14px;
+  background: #f7fbfa;
+}
+
+.section-progress-meter span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.section-progress-meter strong {
+  font-size: 1.8rem;
+}
+
+.mixed-review-panel {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
+  gap: 16px;
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.mixed-review-panel p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.mixed-review-card {
+  display: grid;
+  gap: 14px;
+  border: 1px solid rgba(25, 111, 122, 0.3);
+  border-radius: 8px;
+  padding: 16px;
+  background: #f7fbfa;
+}
+
+.mixed-review-card h3 {
+  margin: 0;
+}
+
+.mixed-review-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mixed-choice {
+  min-height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--panel);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mixed-choice:hover,
+.mixed-choice:focus-visible {
+  border-color: var(--teal);
+  outline: none;
+}
+
+.mixed-choice.correct {
+  border-color: var(--green);
+  background: #e0f2e8;
+}
+
+.mixed-choice.incorrect {
+  border-color: var(--red);
+  background: #fae5e5;
+}
+
+.mixed-choice:disabled {
+  cursor: default;
+}
+
+.review-panel h2 {
+  margin-bottom: 8px;
+}
+
+.review-panel p {
+  color: var(--muted);
+}
+
+.missed-list {
+  display: grid;
+  gap: 10px;
+}
+
+.guided-review-card {
+  display: grid;
+  gap: 16px;
+  border: 1px solid rgba(25, 111, 122, 0.35);
+  border-radius: 8px;
+  padding: 16px;
+  background: #eef7f5;
+}
+
+.guided-review-card h3 {
+  margin-bottom: 8px;
+}
+
+.guided-review-card small {
+  display: block;
+  margin-top: 10px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.guided-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.missed-item {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  background: #f9fbf9;
+}
+
+.missed-item strong {
+  color: var(--ink);
+}
+
+.missed-item small {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.missed-item button {
+  justify-self: start;
+}
+
+.empty-review {
+  margin-bottom: 0;
+}
+
+.machine-area {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.program-strip {
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.program-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.program-list li {
+  display: grid;
+  gap: 4px;
+  max-width: 260px;
+  min-height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: #f9fbf9;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+}
+
+.program-list li span {
+  color: var(--muted);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.program-list li.active {
+  border-color: var(--amber);
+  background: #fff2df;
+}
+
+.cycle-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.machine-diagram {
+  position: relative;
+  min-height: 760px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(23, 32, 28, 0.05) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(23, 32, 28, 0.05) 1px, transparent 1px),
+    #eef4ef;
+  background-size: 32px 32px;
+  box-shadow: var(--shadow);
+}
+
+.causality-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flow-line {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 8 10;
+  opacity: 0;
+}
+
+.flow-line.active {
+  stroke: var(--red);
+  stroke-width: 2;
+  opacity: 0.95;
+  animation: routeReplay 1.4s ease-out forwards;
+}
+
+.flow-line.secondary {
+  stroke: var(--green);
+}
+
+.flow-line.secondary.active {
+  stroke: var(--green);
+}
+
+.causality-layer.hide-current .flow-line.active:not(.secondary) {
+  opacity: 0;
+}
+
+.causality-layer.hide-support .flow-line.secondary.active {
+  opacity: 0;
+}
+
+.flow-legend {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--muted);
+  font-size: 0.8rem;
+  box-shadow: 0 8px 18px rgba(30, 44, 38, 0.1);
+}
+
+.legend-key {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.legend-line {
+  width: 24px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--red);
+}
+
+.legend-line.support {
+  background: var(--green);
+}
+
+.legend-key.off {
+  opacity: 0.45;
+}
+
+.legend-key.off .legend-line {
+  background: #9aa49e;
+}
+
+@keyframes flowPulse {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes routeReplay {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 36;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -36;
+  }
+}
+
+.route-button {
+  margin-top: 10px;
+}
+
+.scheduler-diagram,
+.memory-diagram,
+.deadlock-diagram,
+.protection-diagram,
+.io-diagram,
+.system-diagram {
+  position: relative;
+  min-height: 620px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(23, 32, 28, 0.05) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(23, 32, 28, 0.05) 1px, transparent 1px),
+    #eef4ef;
+  background-size: 32px 32px;
+  box-shadow: var(--shadow);
+}
+
+.memory-diagram {
+  min-height: 680px;
+}
+
+.deadlock-diagram {
+  min-height: 680px;
+}
+
+.protection-diagram {
+  min-height: 680px;
+}
+
+.io-diagram,
+.system-diagram {
+  min-height: 680px;
+}
+
+.hotspot,
+.scheduler-hotspot,
+.memory-hotspot,
+.deadlock-hotspot,
+.protection-hotspot,
+.io-hotspot,
+.generic-hotspot {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 116px;
+  min-height: 72px;
+  border: 2px solid #98aaa0;
+  border-radius: 8px;
+  padding: 10px;
+  background: #fff;
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible,
+.hotspot.selected,
+.scheduler-hotspot:hover,
+.scheduler-hotspot:focus-visible,
+.scheduler-hotspot.selected,
+.memory-hotspot:hover,
+.memory-hotspot:focus-visible,
+.memory-hotspot.selected,
+.deadlock-hotspot:hover,
+.deadlock-hotspot:focus-visible,
+.deadlock-hotspot.selected,
+.protection-hotspot:hover,
+.protection-hotspot:focus-visible,
+.protection-hotspot.selected,
+.io-hotspot:hover,
+.io-hotspot:focus-visible,
+.io-hotspot.selected,
+.generic-hotspot:hover,
+.generic-hotspot:focus-visible,
+.generic-hotspot.selected {
+  transform: translateY(-2px);
+  border-color: var(--teal);
+  box-shadow: 0 10px 22px rgba(25, 111, 122, 0.18);
+  outline: none;
+}
+
+.hotspot.active-step,
+.scheduler-hotspot.active-step,
+.memory-hotspot.active-step,
+.deadlock-hotspot.active-step,
+.protection-hotspot.active-step,
+.io-hotspot.active-step,
+.generic-hotspot.active-step {
+  border-color: var(--amber);
+  background: #fff6e8;
+  box-shadow: 0 0 0 4px rgba(185, 111, 32, 0.15);
+}
+
+.hotspot.correct,
+.scheduler-hotspot.correct,
+.memory-hotspot.correct,
+.deadlock-hotspot.correct,
+.protection-hotspot.correct,
+.io-hotspot.correct,
+.generic-hotspot.correct {
+  border-color: var(--green);
+  background: #e0f2e8;
+}
+
+.hotspot.incorrect,
+.scheduler-hotspot.incorrect,
+.memory-hotspot.incorrect,
+.deadlock-hotspot.incorrect,
+.protection-hotspot.incorrect,
+.io-hotspot.incorrect,
+.generic-hotspot.incorrect {
+  border-color: var(--red);
+  background: #fae5e5;
+}
+
+.hotspot span,
+.scheduler-hotspot span,
+.memory-hotspot span,
+.deadlock-hotspot span,
+.protection-hotspot span,
+.io-hotspot span,
+.generic-hotspot span {
+  font-weight: 700;
+}
+
+.hotspot strong,
+.hotspot small,
+.scheduler-hotspot strong,
+.scheduler-hotspot small,
+.memory-hotspot strong,
+.memory-hotspot small,
+.deadlock-hotspot strong,
+.deadlock-hotspot small,
+.protection-hotspot strong,
+.protection-hotspot small,
+.io-hotspot strong,
+.io-hotspot small,
+.generic-hotspot strong,
+.generic-hotspot small {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.file-process,
+.conc-process,
+.storage-queue,
+.service-shell,
+.dist-client,
+.start-power {
+  left: 5%;
+  top: 80px;
+  width: 210px;
+  border-color: var(--blue);
+}
+
+.file-path,
+.conc-thread-a,
+.storage-head,
+.service-application,
+.dist-network,
+.start-firmware {
+  left: 30%;
+  top: 80px;
+  width: 230px;
+  border-color: var(--teal);
+}
+
+.file-directory,
+.conc-thread-b,
+.storage-seek,
+.service-system-call,
+.dist-server-a,
+.start-device-check {
+  right: 5%;
+  top: 80px;
+  width: 230px;
+  border-color: var(--green);
+}
+
+.file-control-block,
+.conc-scheduler,
+.storage-first,
+.service-program,
+.dist-server-b,
+.start-boot-loader {
+  left: 12%;
+  top: 285px;
+  width: 260px;
+  min-height: 115px;
+  border-color: var(--amber);
+}
+
+.file-allocation,
+.conc-shared-memory,
+.storage-shortest,
+.service-file,
+.dist-message,
+.start-kernel {
+  left: 40%;
+  top: 285px;
+  width: 250px;
+  min-height: 115px;
+  border-color: var(--teal);
+}
+
+.file-storage,
+.conc-message-passing,
+.storage-scan,
+.service-io,
+.dist-shared,
+.start-drivers {
+  right: 8%;
+  top: 285px;
+  width: 240px;
+  min-height: 115px;
+  border-color: var(--blue);
+}
+
+.file-free-space,
+.conc-readers-writers,
+.storage-bandwidth,
+.service-communication,
+.dist-transparency,
+.start-services {
+  left: 23%;
+  top: 520px;
+  width: 250px;
+  border-color: var(--red);
+}
+
+.file-cache,
+.conc-starvation,
+.storage-response,
+.service-error,
+.dist-reliability,
+.start-login {
+  right: 23%;
+  top: 520px;
+  width: 250px;
+  border-color: var(--green);
+}
+
+.service-resource,
+.dist-sync {
+  left: 36%;
+  top: 520px;
+  width: 250px;
+  border-color: var(--amber);
+}
+
+.distributed-diagram {
+  min-height: 780px;
+}
+
+.dist-client {
+  left: 5%;
+  top: 70px;
+  width: 210px;
+}
+
+.dist-network {
+  left: 38%;
+  top: 70px;
+  width: 230px;
+}
+
+.dist-server-a {
+  right: 5%;
+  top: 70px;
+  width: 230px;
+}
+
+.dist-message {
+  left: 18%;
+  top: 260px;
+  width: 240px;
+  min-height: 110px;
+}
+
+.dist-shared {
+  right: 18%;
+  top: 260px;
+  width: 240px;
+  min-height: 110px;
+}
+
+.dist-server-b {
+  left: 5%;
+  top: 455px;
+  width: 230px;
+  min-height: 110px;
+}
+
+.dist-reliability {
+  right: 5%;
+  top: 455px;
+  width: 230px;
+}
+
+.dist-transparency {
+  left: 24%;
+  top: 610px;
+  width: 230px;
+}
+
+.dist-sync {
+  left: auto;
+  right: 24%;
+  top: 610px;
+  width: 230px;
+}
+
+.distributed-diagram {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 34px;
+  align-content: start;
+  min-height: 560px;
+  padding: 80px 36px 36px;
+}
+
+.distributed-diagram .generic-hotspot {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  width: 100%;
+  min-height: 108px;
+}
+
+.os-services-diagram {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 34px;
+  align-content: start;
+  min-height: 560px;
+  padding: 80px 36px 36px;
+}
+
+.os-services-diagram::before {
+  content: "User space";
+  position: absolute;
+  left: 36px;
+  top: 24px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.os-services-diagram::after {
+  content: "Kernel services";
+  position: absolute;
+  right: 36px;
+  top: 24px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.os-services-diagram .generic-hotspot {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  width: 100%;
+  min-height: 108px;
+}
+
+.service-system-call {
+  border-style: dashed;
+  background: #fff6e8;
+}
+
+.io-process {
+  left: 4%;
+  top: 95px;
+  width: 210px;
+  border-color: var(--blue);
+}
+
+.io-kernel {
+  left: 27%;
+  top: 95px;
+  width: 240px;
+  border-color: var(--teal);
+}
+
+.io-driver {
+  left: 51%;
+  top: 95px;
+  width: 230px;
+  border-color: var(--green);
+}
+
+.io-controller {
+  right: 4%;
+  top: 95px;
+  width: 230px;
+  border-color: var(--amber);
+}
+
+.io-device {
+  right: 8%;
+  top: 325px;
+  width: 240px;
+  height: 130px;
+  border-color: var(--green);
+}
+
+.io-interrupt {
+  left: 52%;
+  top: 325px;
+  width: 230px;
+  border-color: var(--red);
+}
+
+.io-buffer {
+  left: 7%;
+  top: 520px;
+  width: 240px;
+}
+
+.io-cache {
+  left: 36%;
+  top: 520px;
+  width: 240px;
+}
+
+.io-spool {
+  left: 64%;
+  top: 520px;
+  width: 240px;
+}
+
+.subject {
+  left: 6%;
+  top: 100px;
+  width: 220px;
+  border-color: var(--blue);
+}
+
+.object {
+  right: 6%;
+  top: 100px;
+  width: 220px;
+  border-color: var(--green);
+}
+
+.authentication {
+  left: 28%;
+  top: 70px;
+  width: 240px;
+  border-color: var(--teal);
+}
+
+.authorization {
+  left: 52%;
+  top: 70px;
+  width: 240px;
+  border-color: var(--teal);
+}
+
+.access-matrix {
+  left: 36%;
+  top: 245px;
+  width: 320px;
+  height: 130px;
+  border-color: var(--amber);
+}
+
+.policy {
+  left: 16%;
+  top: 455px;
+  width: 240px;
+}
+
+.mechanism {
+  left: 42%;
+  top: 455px;
+  width: 240px;
+}
+
+.encryption {
+  right: 6%;
+  top: 455px;
+  width: 240px;
+  border-color: var(--blue);
+}
+
+.decision {
+  left: 40%;
+  top: 575px;
+  width: 280px;
+  border-color: var(--green);
+}
+
+.process-one {
+  left: 6%;
+  top: 90px;
+  width: 220px;
+  border-color: var(--blue);
+}
+
+.process-two {
+  right: 8%;
+  top: 90px;
+  width: 220px;
+  border-color: var(--blue);
+}
+
+.resource-a {
+  left: 6%;
+  top: 410px;
+  width: 220px;
+  border-color: var(--green);
+}
+
+.resource-b {
+  right: 8%;
+  top: 410px;
+  width: 220px;
+  border-color: var(--green);
+}
+
+.request-edge-a {
+  left: 37%;
+  top: 115px;
+  width: 260px;
+  border-color: var(--red);
+}
+
+.assignment-edge-a {
+  left: 37%;
+  top: 455px;
+  width: 260px;
+  border-color: var(--teal);
+}
+
+.circular-wait {
+  left: 40%;
+  top: 280px;
+  width: 220px;
+  height: 110px;
+  border-color: var(--amber);
+}
+
+.detection {
+  left: 16%;
+  top: 570px;
+  width: 250px;
+}
+
+.prevention {
+  right: 16%;
+  top: 570px;
+  width: 250px;
+}
+
+.virtual-address {
+  left: 5%;
+  top: 80px;
+  width: 230px;
+  border-color: var(--blue);
+}
+
+.address-cache {
+  left: 31%;
+  top: 70px;
+  width: 260px;
+  border-color: var(--green);
+}
+
+.page-table {
+  left: 58%;
+  top: 70px;
+  width: 260px;
+  border-color: var(--teal);
+}
+
+.physical-address {
+  left: 31%;
+  top: 292px;
+  width: 260px;
+  border-color: var(--amber);
+}
+
+.physical-memory {
+  left: 58%;
+  top: 292px;
+  width: 260px;
+  height: 150px;
+  border-color: var(--green);
+}
+
+.page-fault {
+  left: 5%;
+  top: 292px;
+  width: 230px;
+  border-color: var(--red);
+}
+
+.backing-store {
+  left: 18%;
+  top: 520px;
+  width: 260px;
+}
+
+.replacement-policy {
+  left: 52%;
+  top: 520px;
+  width: 280px;
+  border-color: var(--amber);
+}
+
+.process-new {
+  left: 4%;
+  top: 230px;
+  width: 180px;
+}
+
+.process-ready {
+  left: 25%;
+  top: 230px;
+  width: 220px;
+  border-color: var(--green);
+}
+
+.process-running {
+  left: 51%;
+  top: 230px;
+  width: 220px;
+  border-color: var(--amber);
+}
+
+.process-waiting {
+  left: 51%;
+  top: 430px;
+  width: 220px;
+}
+
+.process-terminated {
+  right: 4%;
+  top: 230px;
+  width: 190px;
+}
+
+.scheduler-long {
+  left: 14%;
+  top: 70px;
+  width: 230px;
+  border-color: var(--blue);
+}
+
+.scheduler-short {
+  left: 38%;
+  top: 70px;
+  width: 250px;
+  border-color: var(--blue);
+}
+
+.scheduler-interrupt {
+  left: 72%;
+  top: 70px;
+  width: 200px;
+  border-color: var(--red);
+}
+
+.scheduler-io {
+  left: 26%;
+  top: 430px;
+  width: 230px;
+  border-color: var(--teal);
+}
+
+.control-unit {
+  left: 38%;
+  top: 40px;
+  width: 230px;
+  height: 100px;
+  border-color: var(--blue);
+}
+
+.pc {
+  left: 5%;
+  top: 52px;
+  width: 190px;
+}
+
+.ir {
+  left: 5%;
+  top: 220px;
+  width: 190px;
+}
+
+.mar {
+  left: 31%;
+  top: 245px;
+  width: 190px;
+}
+
+.mdr {
+  left: 56%;
+  top: 245px;
+  width: 190px;
+}
+
+.alu {
+  left: 39%;
+  top: 450px;
+  width: 230px;
+  height: 112px;
+  border-color: var(--amber);
+}
+
+.registers {
+  left: 5%;
+  top: 450px;
+  width: 250px;
+}
+
+.memory {
+  right: 6%;
+  top: 150px;
+  width: 260px;
+  height: 412px;
+  border-color: var(--green);
+}
+
+.bus {
+  min-height: 34px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+}
+
+.address-bus {
+  left: 18%;
+  right: 18%;
+  top: 650px;
+  background: #e4edf9;
+}
+
+.data-bus {
+  left: 16%;
+  right: 16%;
+  top: 704px;
+  background: #e5f3ec;
+}
+
+.control-bus {
+  left: 20%;
+  right: 20%;
+  top: 594px;
+  background: #f8ecd9;
+}
+
+.side-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.side-panel > div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.example-box {
+  margin-top: 18px;
+  border-left: 4px solid var(--teal);
+  padding: 12px 14px;
+  background: #edf7f7;
+}
+
+.example-box span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.example-box p,
+.mission-card p,
+#component-description,
+#question-prompt {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.question-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.feedback {
+  min-height: 48px;
+  margin: 14px 0 0;
+  font-weight: 700;
+}
+
+.feedback.good {
+  color: var(--green);
+}
+
+.feedback.bad {
+  color: var(--red);
+}
+
+.challenge-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.challenge-stats span {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  background: #f9fbf9;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.challenge-stats strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+
+.progress-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dde6df;
+}
+
+.progress-track span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+  transition: width 180ms ease;
+}
+
+@media (max-width: 980px) {
+  .module-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mixed-review-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .section-progress-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .machine-diagram {
+    min-height: 760px;
+  }
+
+  .control-unit,
+  .pc,
+  .ir,
+  .mar,
+  .mdr,
+  .alu,
+  .registers,
+  .memory,
+  .address-bus,
+  .data-bus,
+  .control-bus,
+  .process-new,
+  .process-ready,
+  .process-running,
+  .process-waiting,
+  .process-terminated,
+  .scheduler-long,
+  .scheduler-short,
+  .scheduler-io,
+  .scheduler-interrupt,
+  .virtual-address,
+  .address-cache,
+  .page-table,
+  .physical-address,
+  .physical-memory,
+  .page-fault,
+  .backing-store,
+  .replacement-policy,
+  .process-one,
+  .process-two,
+  .resource-a,
+  .resource-b,
+  .request-edge-a,
+  .assignment-edge-a,
+  .circular-wait,
+  .detection,
+  .prevention,
+  .subject,
+  .object,
+  .authentication,
+  .authorization,
+  .access-matrix,
+  .policy,
+  .mechanism,
+  .encryption,
+  .decision,
+  .io-process,
+  .io-kernel,
+  .io-driver,
+  .io-controller,
+  .io-device,
+  .io-interrupt,
+  .io-buffer,
+  .io-cache,
+  .io-spool,
+  .file-process,
+  .conc-process,
+  .storage-queue,
+  .service-shell,
+  .dist-client,
+  .file-path,
+  .conc-thread-a,
+  .storage-head,
+  .service-application,
+  .dist-network,
+  .file-directory,
+  .conc-thread-b,
+  .storage-seek,
+  .service-system-call,
+  .dist-server-a,
+  .file-control-block,
+  .conc-scheduler,
+  .storage-first,
+  .service-program,
+  .dist-server-b,
+  .file-allocation,
+  .conc-shared-memory,
+  .storage-shortest,
+  .service-file,
+  .dist-message,
+  .file-storage,
+  .conc-message-passing,
+  .storage-scan,
+  .service-io,
+  .dist-shared,
+  .file-free-space,
+  .conc-readers-writers,
+  .storage-bandwidth,
+  .service-communication,
+  .dist-transparency,
+  .file-cache,
+  .conc-starvation,
+  .storage-response,
+  .service-error,
+  .dist-reliability,
+  .service-resource,
+  .dist-sync,
+  .start-power,
+  .start-firmware,
+  .start-device-check,
+  .start-boot-loader,
+  .start-kernel,
+  .start-drivers,
+  .start-services,
+  .start-login {
+    left: auto;
+    right: auto;
+    transform: none;
+  }
+
+  .pc { left: 5%; top: 32px; }
+  .control-unit { left: 34%; top: 32px; width: 58%; }
+  .ir { left: 5%; top: 148px; }
+  .mar { left: 5%; top: 264px; }
+  .mdr { left: 34%; top: 264px; }
+  .memory { left: 62%; top: 148px; width: 32%; height: 250px; }
+  .registers { left: 5%; top: 410px; width: 40%; }
+  .alu { left: 52%; top: 430px; width: 40%; }
+  .control-bus { left: 8%; right: 8%; top: 580px; }
+  .address-bus { left: 8%; right: 8%; top: 630px; }
+  .data-bus { left: 8%; right: 8%; top: 680px; }
+
+  .scheduler-diagram { min-height: 900px; }
+  .scheduler-long { left: 5%; top: 32px; width: 42%; }
+  .scheduler-short { left: 53%; top: 32px; width: 42%; }
+  .process-new { left: 5%; top: 180px; width: 42%; }
+  .process-ready { left: 53%; top: 180px; width: 42%; }
+  .process-running { left: 29%; top: 340px; width: 42%; }
+  .scheduler-interrupt { left: 5%; top: 510px; width: 42%; }
+  .scheduler-io { left: 53%; top: 510px; width: 42%; }
+  .process-waiting { left: 5%; top: 680px; width: 42%; }
+  .process-terminated { left: 53%; top: 680px; width: 42%; }
+
+  .memory-diagram { min-height: 980px; }
+  .virtual-address { left: 5%; top: 32px; width: 42%; }
+  .address-cache { left: 53%; top: 32px; width: 42%; }
+  .page-table { left: 5%; top: 200px; width: 42%; }
+  .physical-address { left: 53%; top: 200px; width: 42%; }
+  .page-fault { left: 5%; top: 380px; width: 42%; }
+  .physical-memory { left: 53%; top: 380px; width: 42%; height: 150px; }
+  .backing-store { left: 5%; top: 610px; width: 42%; }
+  .replacement-policy { left: 53%; top: 610px; width: 42%; }
+
+  .deadlock-diagram { min-height: 1040px; }
+  .process-one { left: 5%; top: 32px; width: 42%; }
+  .process-two { left: 53%; top: 32px; width: 42%; }
+  .resource-a { left: 5%; top: 200px; width: 42%; }
+  .resource-b { left: 53%; top: 200px; width: 42%; }
+  .request-edge-a { left: 5%; top: 380px; width: 42%; }
+  .assignment-edge-a { left: 53%; top: 380px; width: 42%; }
+  .circular-wait { left: 29%; top: 560px; width: 42%; }
+  .detection { left: 5%; top: 760px; width: 42%; }
+  .prevention { left: 53%; top: 760px; width: 42%; }
+
+  .protection-diagram { min-height: 1080px; }
+  .subject { left: 5%; top: 32px; width: 42%; }
+  .object { left: 53%; top: 32px; width: 42%; }
+  .authentication { left: 5%; top: 200px; width: 42%; }
+  .authorization { left: 53%; top: 200px; width: 42%; }
+  .access-matrix { left: 5%; top: 380px; width: 90%; }
+  .policy { left: 5%; top: 590px; width: 42%; }
+  .mechanism { left: 53%; top: 590px; width: 42%; }
+  .encryption { left: 5%; top: 760px; width: 42%; }
+  .decision { left: 53%; top: 760px; width: 42%; }
+
+  .io-diagram { min-height: 1120px; }
+  .io-process { left: 5%; top: 32px; width: 42%; }
+  .io-kernel { left: 53%; top: 32px; width: 42%; }
+  .io-driver { left: 5%; top: 200px; width: 42%; }
+  .io-controller { left: 53%; top: 200px; width: 42%; }
+  .io-device { left: 5%; top: 380px; width: 42%; }
+  .io-interrupt { left: 53%; top: 380px; width: 42%; }
+  .io-buffer { left: 5%; top: 580px; width: 42%; }
+  .io-cache { left: 53%; top: 580px; width: 42%; }
+  .io-spool { left: 29%; top: 780px; width: 42%; }
+
+  .system-diagram { min-height: 1040px; }
+  .file-process,
+  .conc-process,
+  .storage-queue,
+  .service-shell,
+  .dist-client,
+  .start-power { left: 5%; top: 32px; width: 42%; }
+  .file-path,
+  .conc-thread-a,
+  .storage-head,
+  .service-application,
+  .dist-network,
+  .start-firmware { left: 53%; top: 32px; width: 42%; }
+  .file-directory,
+  .conc-thread-b,
+  .storage-seek,
+  .service-system-call,
+  .dist-server-a,
+  .start-device-check { left: 5%; top: 200px; width: 42%; }
+  .file-control-block,
+  .conc-scheduler,
+  .storage-first,
+  .service-program,
+  .dist-server-b,
+  .start-boot-loader { left: 53%; top: 200px; width: 42%; }
+  .file-allocation,
+  .conc-shared-memory,
+  .storage-shortest,
+  .service-file,
+  .dist-message,
+  .start-kernel { left: 5%; top: 390px; width: 42%; }
+  .file-storage,
+  .conc-message-passing,
+  .storage-scan,
+  .service-io,
+  .dist-shared,
+  .start-drivers { left: 53%; top: 390px; width: 42%; }
+  .file-free-space,
+  .conc-readers-writers,
+  .storage-bandwidth,
+  .service-communication,
+  .dist-transparency,
+  .start-services { left: 5%; top: 580px; width: 42%; }
+  .file-cache,
+  .conc-starvation,
+  .storage-response,
+  .service-error,
+  .dist-reliability,
+  .start-login { left: 53%; top: 580px; width: 42%; }
+  .service-resource,
+  .dist-sync { left: 29%; top: 760px; width: 42%; }
+
+  .distributed-diagram {
+    min-height: 1240px;
+  }
+
+  .dist-client { left: 5%; top: 32px; width: 42%; }
+  .dist-network { left: 53%; top: 32px; width: 42%; }
+  .dist-server-a { left: 5%; right: auto; top: 200px; width: 42%; }
+  .dist-message { left: 53%; top: 200px; width: 42%; }
+  .dist-shared { left: 5%; right: auto; top: 390px; width: 42%; }
+  .dist-server-b { left: 53%; top: 390px; width: 42%; }
+  .dist-transparency { left: 5%; top: 580px; width: 42%; }
+  .dist-reliability { left: 53%; right: auto; top: 580px; width: 42%; }
+  .dist-sync { left: 29%; right: auto; top: 780px; width: 42%; }
+
+  .distributed-diagram {
+    grid-template-columns: repeat(2, minmax(170px, 1fr));
+    min-height: 720px;
+    padding: 72px 24px 24px;
+  }
+
+  .distributed-diagram .generic-hotspot {
+    left: auto;
+    right: auto;
+    top: auto;
+    width: 100%;
+  }
+
+  .os-services-diagram {
+    grid-template-columns: repeat(2, minmax(170px, 1fr));
+    min-height: 720px;
+    padding: 72px 24px 24px;
+  }
+
+  .os-services-diagram .generic-hotspot {
+    left: auto;
+    right: auto;
+    top: auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .topbar,
+  .program-strip {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .topbar,
+  .program-strip,
+  .workspace,
+  .mode-bar,
+  .module-tabs {
+    gap: 10px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.08rem;
+  }
+
+  .module-tab,
+  .mode-button,
+  .secondary-button,
+  .icon-button,
+  .primary-button {
+    min-height: 40px;
+    padding: 0 12px;
+  }
+
+  .module-tab,
+  .mode-button {
+    flex: 1 1 calc(50% - 10px);
+  }
+
+  .mode-button {
+    flex-basis: calc(33.333% - 10px);
+  }
+
+  .home-hero,
+  .section-progress-panel,
+  .mixed-review-panel,
+  .review-panel,
+  .program-strip,
+  .side-panel > div {
+    padding: 14px;
+  }
+
+  .module-map {
+    grid-template-columns: 1fr;
+  }
+
+  .module-card {
+    min-height: auto;
+    padding: 14px;
+  }
+
+  .mixed-review-choices {
+    grid-template-columns: 1fr;
+  }
+
+  .question-actions,
+  .cycle-controls,
+  .guided-review-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .challenge-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .mastery {
+    width: 100%;
+    text-align: left;
+  }
+
+  .program-list li {
+    max-width: none;
+  }
+
+  .hotspot,
+  .scheduler-hotspot,
+  .memory-hotspot,
+  .deadlock-hotspot,
+  .protection-hotspot,
+  .io-hotspot {
+    min-width: 76px;
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+
+  .generic-hotspot {
+    min-width: 0;
+    padding: 8px;
+    font-size: 0.84rem;
+  }
+
+  .hotspot small,
+  .scheduler-hotspot small,
+  .memory-hotspot small,
+  .deadlock-hotspot small,
+  .protection-hotspot small,
+  .io-hotspot small,
+  .generic-hotspot small {
+    font-size: 0.74rem;
+  }
+
+  .flow-legend {
+    right: 8px;
+    left: 8px;
+    top: 8px;
+    justify-content: space-between;
+    padding: 6px 8px;
+    font-size: 0.72rem;
+  }
+
+  .legend-line {
+    width: 18px;
+  }
+
+  .machine-diagram,
+  .scheduler-diagram,
+  .memory-diagram,
+  .deadlock-diagram,
+  .protection-diagram,
+  .io-diagram,
+  .system-diagram {
+    background-size: 24px 24px;
+  }
+
+  .program-list {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .distributed-diagram {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 72px 14px 14px;
+  }
+
+  .os-services-diagram {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 72px 14px 14px;
+  }
+}
